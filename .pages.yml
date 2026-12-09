@@ -1,0 +1,106 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    format: frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, topic, pubDate, draft]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: description
+        label: 一句话摘要
+        type: text
+        required: true
+      - name: pubDate
+        label: 发布日期
+        type: date
+        required: true
+      - name: topic
+        label: 分类
+        type: select
+        required: true
+        options:
+          values:
+            - 随笔
+            - 系统与存储
+            - AI 工程
+            - 前端
+      - name: draft
+        label: 草稿（勾选后仅本地可见，不公开构建）
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: about
+    label: 关于页
+    type: file
+    path: src/content/pages/about.md
+    format: frontmatter
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: description
+        label: 页面描述
+        type: text
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: site
+    label: 首页与站点设置
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - name: title
+        label: 站点名称
+        type: string
+        required: true
+      - name: author
+        label: 作者署名
+        type: string
+        required: true
+      - name: description
+        label: 站点摘要（SEO / RSS）
+        type: text
+        required: true
+      - name: intro
+        label: 首页个人随笔（空行分段）
+        type: text
+        required: true
+      - name: githubUrl
+        label: GitHub 地址
+        type: string
+      - name: email
+        label: 联系邮箱
+        type: string
+      - name: works
+        label: 代表作
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 名称
+            type: string
+          - name: description
+            label: 一句话说明
+            type: string
+          - name: href
+            label: 链接
+            type: string

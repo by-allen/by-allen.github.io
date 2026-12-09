@@ -1,0 +1,46 @@
+---
+import {
+  formatMonthDay,
+  formatYearMonth,
+  postSlug,
+  type PostEntry,
+} from '../lib/posts';
+
+interface Props {
+  posts: PostEntry[];
+  dateFormat?: 'year-month' | 'month-day';
+}
+
+const { posts, dateFormat = 'year-month' } = Astro.props;
+---
+
+<div class="quiet-list space-y-0.5">
+  {posts.map((post) => {
+    const slug = postSlug(post);
+    const dateLabel =
+      dateFormat === 'month-day'
+        ? formatMonthDay(post.data.pubDate)
+        : formatYearMonth(post.data.pubDate);
+    return (
+      <a
+        href={`/posts/${slug}`}
+        data-post-item
+        data-topic={post.data.topic}
+        data-title={post.data.title.toLowerCase()}
+        data-desc={post.data.description.toLowerCase()}
+        data-slug={slug}
+        class="quiet-row py-2.5 flex items-baseline justify-between gap-6 no-underline"
+      >
+        <span class="font-serif-prose text-[15.5px] leading-snug text-[var(--ink)]">
+          {post.data.title}
+        </span>
+        <time
+          datetime={post.data.pubDate.toISOString()}
+          class="text-xs font-mono-tabular text-[var(--faint)] shrink-0"
+        >
+          {dateLabel}
+        </time>
+      </a>
+    );
+  })}
+</div>

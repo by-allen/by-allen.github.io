@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getIntroParagraphs, SITE } from '../data/site';
+import { getPublishedPosts } from '../lib/posts';
+
+const allPosts = await getPublishedPosts();
+const homePosts = allPosts.slice(0, 8);
+const introParagraphs = getIntroParagraphs();
+---
+
+<BaseLayout>
+  <div class="max-w-[680px] mx-auto px-6 space-y-16">
+    <!-- Quiet Intro -->
+    <section class="font-serif-prose space-y-4">
+      {introParagraphs.map((paragraph) => (
+        <p class="text-[16px] leading-[1.92] text-[var(--secondary)] m-0">
+          {paragraph}
+        </p>
+      ))}
+    </section>
+
+    <!-- Single-Line Book-TOC Writing Index -->
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xs font-medium text-[var(--muted)] m-0">小记录</h2>
+        <a
+          href="/posts"
+          class="text-xs text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+        >
+          全部 ({allPosts.length})
+        </a>
+      </div>
+      <PostList posts={homePosts} dateFormat="year-month" />
+    </section>
+
+    <!-- Borderless Typographic Works -->
+    <section class="space-y-4">
+      <h2 class="text-xs font-medium text-[var(--muted)] m-0">做过的一些东西</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
+        {SITE.works.map((work) => (
+          <a
+            href={work.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block space-y-1 no-underline"
+          >
+            <div class="font-serif-prose text-[15.5px] font-medium text-[var(--ink)] inline-flex items-center gap-1 group-hover:underline underline-offset-4">
+              <span>{work.name}</span>
+              <span class="font-sans text-xs text-[var(--muted)]">↗</span>
+            </div>
+            <p class="text-xs leading-6 text-[var(--muted)] m-0">
+              {work.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

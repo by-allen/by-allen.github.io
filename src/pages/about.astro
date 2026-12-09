@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const about = await getEntry('pages', 'about');
+if (!about) {
+  throw new Error('Missing src/content/pages/about.md');
+}
+const { Content } = await render(about);
+---
+
+<BaseLayout
+  title={about.data.title}
+  description={about.data.description ?? `关于 ${SITE.author}`}
+>
+  <article class="max-w-[680px] mx-auto px-6 prose-article">
+    <Content />
+  </article>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import { SITE } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isPosts = pathname.startsWith('/posts');
+const isAbout = pathname.startsWith('/about');
+---
+
+<header class="max-w-[680px] w-full mx-auto px-6 pt-12 pb-10 flex items-baseline justify-between">
+  <a
+    href="/"
+    class="text-[15px] font-semibold tracking-tight text-[var(--ink)] no-underline hover:opacity-80 transition-opacity"
+  >
+    {SITE.title}
+  </a>
+
+  <nav aria-label="主导航" class="flex items-center gap-6">
+    <a
+      href="/posts"
+      class:list={[
+        'text-sm no-underline transition-colors',
+        isPosts
+          ? 'text-[var(--ink)] font-medium'
+          : 'text-[var(--muted)] hover:text-[var(--ink)]',
+      ]}
+    >
+      文章
+    </a>
+    <a
+      href="/about"
+      class:list={[
+        'text-sm no-underline transition-colors',
+        isAbout
+          ? 'text-[var(--ink)] font-medium'
+          : 'text-[var(--muted)] hover:text-[var(--ink)]',
+      ]}
+    >
+      关于
+    </a>
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="切换浅色或深色模式"
+      title="切换深浅模式"
+      class="text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer bg-transparent border-0 p-0 inline-flex items-center"
+    >
+      <svg
+        id="icon-sun"
+        class="hidden dark:block"
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <svg
+        id="icon-moon"
+        class="block dark:hidden"
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const nextDark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+  });
+</script>

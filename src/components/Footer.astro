@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="max-w-[680px] w-full mx-auto px-6 pt-16 pb-14">
+  <div class="pt-6 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--muted)]">
+    <span>© {year} {SITE.author}</span>
+    <div class="flex items-center gap-5">
+      <a
+        href={SITE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+      >
+        GitHub
+      </a>
+      <a
+        href="/rss.xml"
+        class="text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+      >
+        RSS
+      </a>
+      <a
+        href={`mailto:${SITE.email}`}
+        class="text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+      >
+        Email
+      </a>
+    </div>
+  </div>
+</footer>

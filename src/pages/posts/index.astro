@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { TOPICS } from '../../content.config';
+import { getPublishedPosts, type PostEntry } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+
+// Group by year descending
+const byYear = new Map<number, PostEntry[]>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="文章" description="按主题筛选或全文搜索全部工程沉淀文章。">
+  <div class="max-w-[680px] mx-auto px-6 space-y-10">
+    <!-- Borderless Plain-Text Filter + Underline Search -->
+    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
+      <div class="flex flex-wrap items-baseline gap-4 text-xs" role="tablist" aria-label="按主题筛选">
+        <button
+          type="button"
+          data-filter-topic="全部"
+          data-active="true"
+          class="topic-tab pb-1 bg-transparent border-0 border-b border-[var(--ink)] text-[var(--ink)] font-medium cursor-pointer transition-colors"
+        >
+          全部
+        </button>
+        {TOPICS.map((topic) => (
+          <button
+            type="button"
+            data-filter-topic={topic}
+            data-active="false"
+            class="topic-tab pb-1 bg-transparent border-0 border-b border-transparent text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+          >
+            {topic}
+          </button>
+        ))}
+      </div>
+
+      <input
+        id="archive-search"
+        type="search"
+        placeholder="搜索全文或标题…"
+        autocomplete="off"
+        class="text-xs pb-1 bg-transparent border-0 border-b border-[var(--hairline)] focus:border-[var(--ink)] text-[var(--ink)] placeholder:text-[var(--faint)] outline-none sm:w-44 transition-colors"
+      />
+    </div>
+
+    <!-- Year-Grouped Static Archive (hidden when Pagefind body matches are active) -->
+    <div id="archive-groups" class="space-y-10">
+      {years.map(([year, yearPosts]) => (
+        <section class="space-y-3" data-year-group={year}>
+          <div class="text-xs font-mono-tabular text-[var(--faint)]">{year}</div>
+          <PostList posts={yearPosts} dateFormat="month-day" />
+        </section>
+      ))}
+    </div>
+
+    <!-- Full-text Pagefind results (progressive enhancement in production build) -->
+    <div id="pagefind-results" class="hidden space-y-5"></div>
+
+    <div id="archive-empty" class="hidden py-12 text-xs text-[var(--muted)]">
+      没有匹配的文章，换个关键词试试。
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  interface PagefindResultItem {
+    url: string;
+    excerpt: string;
+    meta?: { title?: string };
+  }
+  interface PagefindModule {
+    init?: () => Promise<void>;
+    search: (q: string) => Promise<{ results: Array<{ data: () => Promise<PagefindResultItem> }> }>;
+  }
+
+  let activeTopic = '全部';
+  let pagefind: PagefindModule | null = null;
+  let pagefindChecked = false;
+  let searchSeq = 0;
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic-tab'));
+  const searchInput = document.getElementById('archive-search') as HTMLInputElement | null;
+  const groupsWrap = document.getElementById('archive-groups');
+  const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
+  const emptyEl = document.getElementById('archive-empty');
+  const pfBox = document.getElementById('pagefind-results');
+
+  async function ensurePagefind(): Promise<PagefindModule | null> {
+    if (pagefindChecked) return pagefind;
+    pagefindChecked = true;
+    try {
+      const modUrl = '/pagefind/pagefind.js';
+      const mod = (await import(/* @vite-ignore */ modUrl)) as PagefindModule;
+      if (mod.init) await mod.init();
+      pagefind = mod;
+    } catch {
+      pagefind = null;
+    }
+    return pagefind;
+  }
+
+  function applyLocalFilter(query: string) {
+    if (pfBox) {
+      pfBox.classList.add('hidden');
+      pfBox.innerHTML = '';
+    }
+    groupsWrap?.classList.remove('hidden');
+
+    const q = query.trim().toLowerCase();
+    let totalVisible = 0;
+
+    for (const group of yearGroups) {
+      const items = Array.from(group.querySelectorAll<HTMLElement>('[data-post-item]'));
+      let groupVisible = 0;
+      for (const el of items) {
+        const topic = el.dataset.topic || '';
+        const title = el.dataset.title || '';
+        const desc = el.dataset.desc || '';
+        const matchTopic = activeTopic === '全部' || topic === activeTopic;
+        const matchText = !q || title.includes(q) || desc.includes(q) || topic.toLowerCase().includes(q);
+        const show = matchTopic && matchText;
+        el.style.display = show ? '' : 'none';
+        if (show) groupVisible++;
+      }
+      group.style.display = groupVisible > 0 ? '' : 'none';
+      totalVisible += groupVisible;
+    }
+
+    emptyEl?.classList.toggle('hidden', totalVisible > 0);
+  }
+
+  async function runSearch() {
+    const q = searchInput?.value.trim() ?? '';
+    const seq = ++searchSeq;
+
+    if (!q) {
+      applyLocalFilter('');
+      return;
+    }
+
+    const pf = await ensurePagefind();
+    if (seq !== searchSeq) return;
+
+    if (!pf || !pfBox) {
+      applyLocalFilter(q);
+      return;
+    }
+
+    const res = await pf.search(q);
+    if (seq !== searchSeq) return;
+
+    const loaded = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
+    if (seq !== searchSeq) return;
+
+    // Cross-reference static items so topic filter still applies cleanly
+    const itemBySlug = new Map<string, { topic: string; title: string }>();
+    document.querySelectorAll<HTMLElement>('[data-post-item]').forEach((el) => {
+      if (el.dataset.slug) {
+        itemBySlug.set(el.dataset.slug, {
+          topic: el.dataset.topic || '',
+          title: el.querySelector('span')?.textContent || '',
+        });
+      }
+    });
+
+    const filtered = loaded.filter((item) => {
+      if (activeTopic === '全部') return true;
+      const slug = item.url.replace(/^\/posts\//, '').replace(/\/$/, '');
+      const meta = itemBySlug.get(slug);
+      return !meta || meta.topic === activeTopic;
+    });
+
+    if (filtered.length === 0) {
+      applyLocalFilter(q);
+      return;
+    }
+
+    groupsWrap?.classList.add('hidden');
+    emptyEl?.classList.add('hidden');
+    pfBox.classList.remove('hidden');
+    pfBox.innerHTML = '';
+
+    for (const item of filtered) {
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.className = 'block py-2 space-y-1 no-underline group';
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'text-[15px] text-[var(--ink)] group-hover:underline underline-offset-4';
+      titleDiv.textContent = item.meta?.title || item.url;
+
+      const excerptDiv = document.createElement('div');
+      excerptDiv.className = 'text-xs leading-6 text-[var(--muted)]';
+      // Pagefind returns safe snippet HTML containing <mark>
+      excerptDiv.innerHTML = item.excerpt;
+
+      a.append(titleDiv, excerptDiv);
+      pfBox.appendChild(a);
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      activeTopic = tab.dataset.filterTopic || '全部';
+      for (const t of tabs) {
+        const active = t === tab;
+        t.dataset.active = String(active);
+        t.classList.toggle('border-[var(--ink)]', active);
+        t.classList.toggle('border-transparent', !active);
+        t.classList.toggle('text-[var(--ink)]', active);
+        t.classList.toggle('text-[var(--muted)]', !active);
+        t.classList.toggle('font-medium', active);
+      }
+      runSearch();
+    });
+  }
+
+  let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  searchInput?.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(runSearch, 120);
+  });
+</script>

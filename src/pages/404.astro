@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面不存在">
+  <div class="max-w-[680px] mx-auto px-6 py-16 space-y-4">
+    <div class="text-xs font-mono-tabular text-[var(--faint)]">404</div>
+    <p class="text-[15.5px] text-[var(--secondary)] m-0">
+      这页内容已经搬走或尚未写下。
+    </p>
+    <p class="m-0 pt-2">
+      <a
+        href="/"
+        class="text-sm text-[var(--ink)] underline decoration-[var(--faint)] underline-offset-4 hover:text-[var(--accent)]"
+      >
+        返回首页
+      </a>
+    </p>
+  </div>
+</BaseLayout>
