@@ -12,7 +12,14 @@
 
 *(不想用第三方页面时，也可直接在 GitHub 网页打开对应 `.md` 文件点编辑保存。)*
 
-### 方式二：本地或交给 AI 直接改
+### 方式二：在任意项目让 AI 跨项目直写（全局 Skill）
+仓库内的 `.agents/skills/xiaoyu-blog/SKILL.md` 已固化个人文风规范、纸墨 SVG 配图标准和直写路径。本机软链到全局目录后：
+```bash
+ln -sfn "$(pwd)/.agents/skills/xiaoyu-blog" ~/.agents/skills/xiaoyu-blog
+```
+此后在任何其他项目开发时，直接跟 AI 说“把刚才这个点写成博客”，即可自动按统一文风与配图规范写进本仓库并完成构建检查。
+
+### 方式三：本地命令行编写
 ```bash
 pnpm install
 pnpm new <slug> "文章标题"  # 快速新建一篇 src/content/posts/<slug>.md

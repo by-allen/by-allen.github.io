@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 374" width="680" height="374" role="img" aria-label="共用蓄水池与先拧干再排水的流向对比">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#45443e" />
+    </marker>
+    <marker id="arrow-clay" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b85a3a" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#858279" />
+    </marker>
+  </defs>
+
+  <!-- Warm paper card backing (keeps clean contrast in both light and dark modes) -->
+  <rect x="0" y="0" width="680" height="374" rx="10" fill="#f3f1e9" />
+
+  <!-- ==================== UPPER: SHARED RESERVOIR ==================== -->
+  <text x="28" y="34" fill="#858279" font-size="12" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">
+    共用蓄水池 · 旁路积压挤占热点读缓存
+  </text>
+
+  <!-- Inlet -->
+  <rect x="28" y="60" width="112" height="58" rx="6" fill="#faf9f5" stroke="#dedcd1" stroke-width="1.25" />
+  <text x="84" y="85" text-anchor="middle" fill="#161614" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">点击事件</text>
+  <text x="84" y="104" text-anchor="middle" fill="#858279" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">持续涌入</text>
+
+  <!-- Arrow Inlet -> Shared Redis -->
+  <line x1="140" y1="89" x2="188" y2="89" stroke="#45443e" stroke-width="1.25" marker-end="url(#arrow-ink)" />
+
+  <!-- Shared Redis Tank -->
+  <rect x="192" y="48" width="248" height="82" rx="6" fill="#faf9f5" stroke="#161614" stroke-width="1.25" />
+  <!-- Overflowing queue half -->
+  <path d="M 198 48.6 L 336 48.6 L 336 129.4 L 198 129.4 Q 192.6 129.4 192.6 124 L 192.6 54 Q 192.6 48.6 198 48.6 Z" fill="#f4e5de" />
+  <line x1="336" y1="48" x2="336" y2="130" stroke="#b85a3a" stroke-width="1.2" stroke-dasharray="4 3" />
+
+  <text x="264" y="75" text-anchor="middle" fill="#b85a3a" font-size="12.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">积压统计队列</text>
+  <text x="264" y="95" text-anchor="middle" fill="#858279" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">水位上涨 · 挤占内存</text>
+  <line x1="316" y1="112" x2="352" y2="112" stroke="#b85a3a" stroke-width="1.25" marker-end="url(#arrow-clay)" />
+
+  <text x="388" y="81" text-anchor="middle" fill="#161614" font-size="12.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">热点读缓存</text>
+  <text x="388" y="100" text-anchor="middle" fill="#b85a3a" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">被迫淘汰</text>
+
+  <!-- Label under Redis -->
+  <text x="316" y="148" text-anchor="middle" fill="#858279" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Shared Redis</text>
+
+  <!-- Thin clogged drain arrow -->
+  <line x1="440" y1="89" x2="492" y2="89" stroke="#858279" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
+
+  <!-- DB Bottleneck -->
+  <rect x="496" y="60" width="156" height="58" rx="6" fill="#faf9f5" stroke="#dedcd1" stroke-width="1.25" />
+  <text x="574" y="85" text-anchor="middle" fill="#161614" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">数据库逐条更新</text>
+  <text x="574" y="104" text-anchor="middle" fill="#858279" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">同行抢锁 · 排水受阻</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="174" x2="652" y2="174" stroke="#dedcd1" stroke-width="1" />
+
+  <!-- ==================== LOWER: FOLD + OVERFLOW VALVE ==================== -->
+  <text x="28" y="204" fill="#45443e" font-size="12" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">
+    先拧干，留溢流口 · 不碰共用缓存，主路与旁路彻底解耦
+  </text>
+
+  <!-- Inlet -->
+  <rect x="28" y="226" width="112" height="58" rx="6" fill="#faf9f5" stroke="#dedcd1" stroke-width="1.25" />
+  <text x="84" y="251" text-anchor="middle" fill="#161614" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">点击事件</text>
+  <text x="84" y="270" text-anchor="middle" fill="#858279" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">302 绝不等待</text>
+
+  <!-- Arrow Inlet -> Shards -->
+  <line x1="140" y1="255" x2="188" y2="255" stroke="#45443e" stroke-width="1.25" marker-end="url(#arrow-ink)" />
+
+  <!-- Sharded In-Memory Folding -->
+  <rect x="192" y="220" width="248" height="70" rx="6" fill="#faf9f5" stroke="#161614" stroke-width="1.25" />
+  <text x="316" y="248" text-anchor="middle" fill="#161614" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">内存分片预聚合</text>
+  <text x="316" y="269" text-anchor="middle" fill="#5e5d59" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">LinkID % N · 千条合并为一条</text>
+
+  <!-- Smooth drain arrow -->
+  <line x1="440" y1="255" x2="492" y2="255" stroke="#45443e" stroke-width="1.4" marker-end="url(#arrow-ink)" />
+
+  <!-- Batch PG Write -->
+  <rect x="496" y="226" width="156" height="58" rx="6" fill="#faf9f5" stroke="#dedcd1" stroke-width="1.25" />
+  <text x="574" y="251" text-anchor="middle" fill="#161614" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">PostgreSQL 批量落库</text>
+  <text x="574" y="270" text-anchor="middle" fill="#858279" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">sync_commit = off</text>
+
+  <!-- Overflow Valve Branch -->
+  <path d="M 316 290 L 316 326 L 342 326" fill="none" stroke="#858279" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
+  <rect x="348" y="308" width="304" height="36" rx="5" fill="#faf9f5" stroke="#dedcd1" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="500" y="330" text-anchor="middle" fill="#5e5d59" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif">溢流口：通道满时直接丢弃并计入指标</text>
+</svg>
