@@ -337,6 +337,7 @@ html.dark .prose-article .astro-code span {
 .prose-article p > em:only-child {
   font-family: var(--font-sans);
   display: block;
+  text-align: center;
   font-style: normal;
   font-size: 0.78rem;
   line-height: 1.6;
