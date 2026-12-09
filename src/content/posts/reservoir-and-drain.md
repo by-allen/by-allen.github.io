@@ -18,7 +18,7 @@ draft: false
 
 直到后来盯着草稿纸上画的那两个方框发了一会儿呆，才觉得有点不对。
 
-![进水快于排水时的蓄水池示意图](/uploads/reservoir-and-drain-01.svg)
+![进水快于排水时的蓄水池示意图](/uploads/reservoir-and-drain-01.webp)
 
 *进水快过排水时，队列只是把溢出往后推了一会儿*
 
@@ -32,7 +32,7 @@ draft: false
 
 一条本来允许漏掉几滴水的旁路统计，最后反倒把最安稳的主路拽下了水。
 
-![共用蓄水池挤掉读缓存与先拧干再排水的对比](/uploads/reservoir-and-drain-02.svg)
+![共用蓄水池挤掉读缓存与先拧干再排水的对比](/uploads/reservoir-and-drain-02.webp)
 
 *共用缓存积压与进程内分片预聚合的对比*
 

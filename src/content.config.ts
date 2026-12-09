@@ -1,9 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-export const TOPICS = ['随笔', '系统与存储', 'AI 工程', '前端'] as const;
-export type Topic = (typeof TOPICS)[number];
-
 const posts = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/posts' }),
   schema: z.object({
@@ -11,7 +8,7 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    topic: z.enum(TOPICS),
+    topic: z.string().trim().min(1).default('随笔'),
     draft: z.boolean().default(false),
   }),
 });

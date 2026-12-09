@@ -399,7 +399,7 @@ dialog.img-lightbox img.is-svg {
   width: min(88vw, 960px);
 }
 
-#pagefind-results mark {
+#search-results mark {
   background-color: var(--selection);
   color: var(--ink);
   border-radius: 2px;

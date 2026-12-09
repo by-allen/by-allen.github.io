@@ -64,11 +64,10 @@ const readingMinutes = estimateReadingMinutes(post.body);
       </aside>
     )}
 
-    <article data-pagefind-body>
+    <article>
       <!-- Header: Title + single quiet metadata line -->
       <header class="space-y-3 pb-8">
         <h1
-          data-pagefind-meta="title"
           class="font-serif-prose text-2xl sm:text-[28px] font-semibold leading-[1.4] text-[var(--ink)] m-0"
         >
           {post.data.title}
@@ -78,7 +77,7 @@ const readingMinutes = estimateReadingMinutes(post.body);
             {formatFullDate(post.data.pubDate)}
           </time>
           <span>·</span>
-          <span data-pagefind-meta="topic">{post.data.topic}</span>
+          <span>{post.data.topic}</span>
           <span>·</span>
           <span>约 {readingMinutes} 分钟</span>
         </div>

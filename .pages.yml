@@ -28,15 +28,10 @@ content:
         type: date
         required: true
       - name: topic
-        label: 分类
-        type: select
+        label: 分类（自由填写，如 随笔、系统与存储、AI 工程）
+        type: string
+        default: 随笔
         required: true
-        options:
-          values:
-            - 随笔
-            - 系统与存储
-            - AI 工程
-            - 前端
       - name: draft
         label: 草稿（勾选后仅本地可见，不公开构建）
         type: boolean

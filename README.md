@@ -1,6 +1,6 @@
 # Allen · 个人博客
 
-680px 单轴衬线静态博客，基于 **Astro 5 + Tailwind CSS v4 + Noto Serif SC（本地切片）+ Pagefind** 构建，内容全部以纯文本 Markdown 存于 Git。
+680px 单轴衬线静态博客，基于 **Astro 5 + Tailwind CSS v4 + Noto Serif SC（本地切片）** 构建，分类按文章动态派生，内置轻量 `/search.json` 全文检索，内容全部以纯文本 Markdown 存于 Git。
 
 ## 日常写作与修改（两种方式共用同一份 Git 文件）
 
@@ -25,8 +25,8 @@ pnpm install
 pnpm new <slug> "文章标题"  # 快速新建一篇 src/content/posts/<slug>.md
 pnpm dev                    # 本地热更新预览
 pnpm check                  # Astro + TypeScript 类型检查
-pnpm build                  # 静态构建 + 生成 Pagefind 中文索引
-pnpm preview                # 预览生产产物（含完整全文搜索）
+pnpm build                  # 静态构建（自动生成 /search.json 全文索引与 RSS）
+pnpm preview                # 预览 dist/ 生产产物
 ```
 
 ## 部署上线
