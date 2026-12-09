@@ -10,11 +10,6 @@
       "name": "Ori · 折羽短链接",
       "description": "Go + React 自托管多租户短链平台，两级缓存与分片预聚合。",
       "href": "https://github.com/XiaoYu994/ori"
-    },
-    {
-      "name": "知微 · AIOps 助手",
-      "description": "Java / Spring AI Graph 多智能体告警诊断与 LTTB 时序降采样。",
-      "href": "https://github.com/XiaoYu994"
     }
   ]
 }

@@ -188,13 +188,18 @@ const readingMinutes = estimateReadingMinutes(post.body);
   document.querySelectorAll<HTMLImageElement>('.prose-article img').forEach((img) => {
     img.addEventListener('click', () => {
       if (!dialog || !dialogImg) return;
-      dialogImg.src = img.currentSrc || img.src;
+      const src = img.currentSrc || img.src;
+      dialogImg.src = src;
       dialogImg.alt = img.alt;
+      dialogImg.classList.toggle('is-svg', /\.svg(?:[?#]|$)/i.test(src));
       dialog.showModal();
     });
   });
   dialog?.addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('close', () => dialogImg?.removeAttribute('src'));
+  dialog?.addEventListener('close', () => {
+    dialogImg?.removeAttribute('src');
+    dialogImg?.classList.remove('is-svg');
+  });
 
   // 5. Margin TOC active heading highlight (robust across jumps and fast scrolls)
   const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));

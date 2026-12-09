@@ -360,29 +360,43 @@ html.dark .prose-article .astro-code span {
   font-size: 0.9rem;
 }
 
-/* Quiet image lightbox dialog */
+/* Quiet image lightbox dialog (restore margin:auto wiped by Tailwind preflight) */
 dialog.img-lightbox {
-  max-width: min(94vw, 1200px);
-  max-height: 92vh;
+  margin: auto;
+  max-width: min(92vw, 1080px);
+  max-height: 90vh;
   padding: 0;
   border: none;
+  outline: none;
   background: transparent;
   overflow: visible;
 }
 
+dialog.img-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 dialog.img-lightbox::backdrop {
-  background: rgba(20, 20, 19, 0.78);
+  background: rgba(20, 20, 19, 0.72);
   backdrop-filter: blur(4px);
 }
 
 dialog.img-lightbox img {
-  max-width: min(94vw, 1200px);
-  max-height: 90vh;
+  max-width: min(92vw, 1080px);
+  max-height: 86vh;
   width: auto;
   height: auto;
-  border-radius: 0.5rem;
-  background-color: #faf9f5;
+  object-fit: contain;
+  border-radius: 0.65rem;
+  background-color: #f8f6ef;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
   cursor: zoom-out;
+}
+
+dialog.img-lightbox img.is-svg {
+  width: min(88vw, 960px);
 }
 
 #pagefind-results mark {
