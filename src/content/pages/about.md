@@ -7,4 +7,4 @@ description: "关于 Allen。"
 
 写下的东西未必都对，过阵子回头看说不定自己也会推翻，当个路过的脚印吧。
 
-有空可以在 [GitHub](https://github.com/XiaoYu994) 逛逛，或者发邮件到 [2489927141@qq.com](mailto:2489927141@qq.com)。
+有空可以在 [GitHub](https://github.com/XiaoYu994) 逛逛，或者发邮件到 [allenbytes@foxmail.com](mailto:allenbytes@foxmail.com)。
