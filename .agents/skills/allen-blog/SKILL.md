@@ -50,7 +50,7 @@ draft: false
    SKILL_REAL="$(cd -P "${SKILL_DIR:-$HOME/.agents/skills/allen-blog}" 2>/dev/null && pwd)"
    BLOG_DIR="${ALLEN_BLOG_DIR:-$([ -n "$SKILL_REAL" ] && git -C "$SKILL_REAL" rev-parse --show-toplevel 2>/dev/null)}"
    ```
-   （若本次是从博客仓本地 `.agents/skills/allen-blog/SKILL.md` 直接加载的，把 `SKILL_DIR` 设为该 `SKILL.md` 所在目录；若软链不存在，也可在用户常见目录查找 `XiaoYu994.github.io`。）
+   （若本次是从博客仓本地 `.agents/skills/allen-blog/SKILL.md` 直接加载的，把 `SKILL_DIR` 设为该 `SKILL.md` 所在目录；若软链不存在，也可在用户常见目录查找 `by-allen.github.io` 或 `XiaoYu994.github.io`。）
 2. 若找到有效博客仓（确认 `$BLOG_DIR/package.json` 中 `"name"` 为 `"allen-blog"`）：
    - 先用 `git -C "$BLOG_DIR" status -s` 确认没有冲突改动；
    - 写入文章与配图，跑 `pnpm --dir "$BLOG_DIR" check && pnpm --dir "$BLOG_DIR" build` 验证通过；

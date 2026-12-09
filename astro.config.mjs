@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site = process.env.SITE_URL || 'https://xiaoyu994.github.io';
+const site = process.env.SITE_URL || 'https://by-allen.github.io';
 
 export default defineConfig({
   site,
