@@ -3,6 +3,7 @@ title: "分库分表之后，为什么有一半表永远是空的"
 description: "拆出两库十六表，跑完数据却发现一半表永远是空的。解开奇偶绑定只是第一步，后面还藏着幽灵表和热点商家的账。"
 pubDate: 2026-11-24
 topic: "数据库"
+related: ["removing-buckets-made-it-faster", "three-bills-of-clickhouse", "batch-5000-and-spop-gap"]
 draft: false
 ---
 

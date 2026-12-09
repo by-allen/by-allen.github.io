@@ -9,6 +9,10 @@ const posts = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     topic: z.string().trim().min(1).default('随笔'),
+    related: z
+      .array(z.string().trim())
+      .nullish()
+      .transform((list) => list?.filter(Boolean)),
     draft: z.boolean().default(false),
   }),
 });

@@ -3,6 +3,7 @@ title: "关掉的开关，还在抢锁"
 description: "默认关着的追踪开关占了六成锁争用，顺手内联的结构体反让内存涨了三倍——热路径上的手感，往往靠不住。"
 pubDate: 2026-12-05
 topic: "Go 运行时"
+related: ["two-clocks-at-the-same-deadline", "ctx-outlives-the-pool", "fewer-replicas-higher-rps"]
 draft: false
 ---
 

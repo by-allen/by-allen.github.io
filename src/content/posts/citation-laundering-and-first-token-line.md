@@ -3,6 +3,7 @@ title: "先写答案再补出处，比没有引用更危险"
 description: "给模型编出来的答案事后贴上几个看似严谨的角标，只会让错话更难被识破。想让引用成为可信边界而不是装饰，得在链路里守住几条硬规矩。"
 pubDate: 2026-11-27
 topic: "AI 工程"
+related: ["quiet-failures-of-long-agents", "ai-took-almost-none-of-the-blame", "refusal-is-a-signal"]
 draft: false
 ---
 

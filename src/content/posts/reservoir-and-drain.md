@@ -3,6 +3,7 @@ title: "蓄水池和排水管"
 description: "排水管太细的时候，往前面多挖一个蓄水池，到底是在救火，还是只是把溢出的时间往后推了几分钟？"
 pubDate: 2026-12-09
 topic: "系统与存储"
+related: ["removing-buckets-made-it-faster", "fewer-replicas-higher-rps", "banned-link-stayed-alive"]
 draft: false
 ---
 

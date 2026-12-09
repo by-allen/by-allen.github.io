@@ -32,6 +32,11 @@ content:
         type: string
         default: 随笔
         required: true
+      - name: related
+        label: 延伸阅读（可选，填其他文章的文件名 slug）
+        type: string
+        list: true
+        required: false
       - name: draft
         label: 草稿（勾选后仅本地可见，不公开构建）
         type: boolean

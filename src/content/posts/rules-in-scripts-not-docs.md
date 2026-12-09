@@ -3,6 +3,7 @@ title: "把规范写进脚本，别只挂在墙上"
 description: "靠自觉维持的开发规范，一赶工期最先松掉；真怕被踩穿的边界，不如趁早写成提交前就能拦住人的几行脚本和单测。"
 pubDate: 2026-12-04
 topic: "工程实践"
+related: ["code-outpaces-mind", "no-response-envelope", "one-request-one-log"]
 draft: false
 ---
 

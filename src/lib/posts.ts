@@ -11,8 +11,77 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
     import.meta.env.PROD ? !data.draft : true,
   );
   return all.sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
+      postSlug(a).localeCompare(postSlug(b)),
   );
+}
+
+export interface RelatedPostsResult {
+  posts: PostEntry[];
+  kind: 'related' | 'recent';
+  hasMoreInTopic: boolean;
+}
+
+export function getRelatedPosts(
+  current: PostEntry,
+  allPosts: PostEntry[],
+  limit = 3,
+): RelatedPostsResult {
+  if (limit <= 0) {
+    return { posts: [], kind: 'related', hasMoreInTopic: false };
+  }
+  const currentSlug = postSlug(current);
+  const bySlug = new Map(allPosts.map((p) => [postSlug(p), p]));
+  const picked: PostEntry[] = [];
+  const seen = new Set<string>([currentSlug]);
+
+  // 1. Author-curated links first (silently skip drafts or removed slugs)
+  for (const raw of current.data.related ?? []) {
+    const slug = raw
+      .replace(/^\/?src\/content\/posts\//, '')
+      .replace(/^\/?posts\//, '')
+      .replace(/\.md$/, '')
+      .replace(/\/index$/, '')
+      .replace(/\/$/, '');
+    if (!slug || seen.has(slug)) continue;
+    const match = bySlug.get(slug);
+    if (!match) continue;
+    picked.push(match);
+    seen.add(slug);
+    if (picked.length >= limit) break;
+  }
+
+  // 2. Backfill from the same topic (newest first, matching site order)
+  const sameTopicOthers = allPosts.filter(
+    (p) => postSlug(p) !== currentSlug && p.data.topic === current.data.topic,
+  );
+  if (picked.length < limit) {
+    for (const candidate of sameTopicOthers) {
+      const slug = postSlug(candidate);
+      if (seen.has(slug)) continue;
+      picked.push(candidate);
+      seen.add(slug);
+      if (picked.length >= limit) break;
+    }
+  }
+
+  if (picked.length > 0) {
+    const sameTopicShown = picked.filter((p) => p.data.topic === current.data.topic).length;
+    return {
+      posts: picked,
+      kind: 'related',
+      hasMoreInTopic: sameTopicOthers.length > sameTopicShown,
+    };
+  }
+
+  // 3. Fallback when neither explicit links nor same-topic siblings exist
+  const recent = allPosts.filter((p) => postSlug(p) !== currentSlug).slice(0, Math.min(2, limit));
+  return {
+    posts: recent,
+    kind: 'recent',
+    hasMoreInTopic: false,
+  };
 }
 
 export function estimateReadingMinutes(body: string | undefined): number {

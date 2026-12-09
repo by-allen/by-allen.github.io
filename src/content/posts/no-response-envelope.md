@@ -3,6 +3,7 @@ title: "为什么不再给每个接口套信封"
 description: "全站返回 HTTP 200 再包一层 code、message、data，像给新遥控器套上塑料袋——看着整齐，却悄悄让整套基础设施变成了睁眼瞎。"
 pubDate: 2026-12-06
 topic: "工程实践"
+related: ["spa-fallback-ate-my-405", "rules-in-scripts-not-docs", "one-request-one-log"]
 draft: false
 ---
 

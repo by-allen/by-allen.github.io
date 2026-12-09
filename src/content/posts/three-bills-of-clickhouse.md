@@ -3,6 +3,7 @@ title: "接上 ClickHouse 之后，它要我付的三笔账"
 description: "在 4 核 2G 容器里把 PostgreSQL 和 1 亿行 ClickHouse 同笼跑过一遍后，才算明白那几十毫秒背后换掉了什么。"
 pubDate: 2026-11-25
 topic: "系统与存储"
+related: ["zero-hot-update-comment", "fewer-replicas-higher-rps", "half-empty-sharded-tables"]
 draft: false
 ---
 

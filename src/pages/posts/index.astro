@@ -44,15 +44,19 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
         >
           <button
             type="button"
+            role="tab"
+            aria-selected="true"
             data-filter-topic="全部"
             data-active="true"
-            class="topic-tab pb-1 bg-transparent border-0 border-b border-[var(--ink)] text-[var(--ink)] font-medium cursor-pointer transition-colors"
+            class="topic-tab pb-1 bg-transparent border-0 border-b border-[var(--ink)] text-[var(--ink)] hover:text-[var(--ink)] font-medium cursor-pointer transition-colors"
           >
             全部
           </button>
           {dynamicTopics.map((topic) => (
             <button
               type="button"
+              role="tab"
+              aria-selected="false"
               data-filter-topic={topic}
               data-active="false"
               class="topic-tab pb-1 bg-transparent border-0 border-b border-transparent text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
@@ -68,7 +72,7 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
         type="search"
         placeholder="搜索全文或标题…"
         autocomplete="off"
-        class="text-xs pb-1 bg-transparent border-0 border-b border-[var(--hairline)] focus:border-[var(--ink)] text-[var(--ink)] placeholder:text-[var(--faint)] outline-none sm:w-48 transition-colors"
+        class="text-xs pb-1 bg-transparent border-0 border-b border-[var(--hairline)] focus:border-[var(--ink)] text-[var(--ink)] placeholder:text-[var(--faint)] outline-none sm:w-48 shrink-0 transition-colors"
       />
     </div>
 
@@ -121,11 +125,22 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
     return indexPromise;
   }
 
+  function syncTopicUrl(topic: string) {
+    const url = new URL(window.location.href);
+    if (topic === '全部') {
+      url.searchParams.delete('topic');
+    } else {
+      url.searchParams.set('topic', topic);
+    }
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
   function setActiveTab(topic: string) {
     activeTopic = topic;
     for (const t of tabs) {
       const active = (t.dataset.filterTopic || '全部') === activeTopic;
       t.dataset.active = String(active);
+      t.setAttribute('aria-selected', String(active));
       t.classList.toggle('border-[var(--ink)]', active);
       t.classList.toggle('border-transparent', !active);
       t.classList.toggle('text-[var(--ink)]', active);
@@ -206,6 +221,7 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
     // Searching always searches across all topics so users never hit an accidental empty intersection
     if (activeTopic !== '全部') {
       setActiveTab('全部');
+      syncTopicUrl('全部');
     }
 
     const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
@@ -259,13 +275,37 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
 
   for (const tab of tabs) {
     tab.addEventListener('click', () => {
+      clearTimeout(timer);
+      searchSeq++;
       if (searchInput && searchInput.value) {
         searchInput.value = '';
       }
-      setActiveTab(tab.dataset.filterTopic || '全部');
+      const nextTopic = tab.dataset.filterTopic || '全部';
+      setActiveTab(nextTopic);
+      syncTopicUrl(nextTopic);
       applyTopicFilter();
     });
   }
+
+  function applyTopicFromUrl() {
+    const param = new URLSearchParams(window.location.search).get('topic');
+    const target = param && tabs.some((t) => t.dataset.filterTopic === param) ? param : '全部';
+    setActiveTab(target);
+    applyTopicFilter();
+  }
+
+  // Honor ?topic=<name> deep links from article headers and related-reading links
+  if (new URLSearchParams(window.location.search).has('topic')) {
+    applyTopicFromUrl();
+  }
+  window.addEventListener('popstate', () => {
+    clearTimeout(timer);
+    searchSeq++;
+    if (searchInput && searchInput.value) {
+      searchInput.value = '';
+    }
+    applyTopicFromUrl();
+  });
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   searchInput?.addEventListener('input', () => {

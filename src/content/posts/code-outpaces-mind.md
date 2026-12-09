@@ -3,6 +3,7 @@ title: "当代码跑在脑子前面"
 description: "CI 一路全绿，仓库干干净净，可合上屏幕被问到一个边界问题时，脑子里却空了一块。AI 拆掉了敲键盘的限速器，留给人的反倒是一笔隐形的认知债。"
 pubDate: 2026-12-09
 topic: "随笔"
+related: ["rules-in-scripts-not-docs", "tools-are-apis-for-models", "citation-laundering-and-first-token-line"]
 draft: false
 ---
 

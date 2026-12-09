@@ -3,6 +3,7 @@ title: "被封掉的链接，为什么又活了三十秒"
 description: "给短链服务加上进程内缓存后，真正难缠的不是命中率，而是封禁广播和慢读撞在一起时的那几道缝。"
 pubDate: 2026-11-29
 topic: "系统与存储"
+related: ["ctx-outlives-the-pool", "refusal-is-a-signal", "fewer-replicas-higher-rps"]
 draft: false
 ---
 

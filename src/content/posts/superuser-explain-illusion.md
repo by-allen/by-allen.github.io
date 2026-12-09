@@ -3,6 +3,7 @@ title: "超级用户的执行计划"
 description: "拿管理员账号跑 EXPLAIN 只用了 0.4 毫秒，切回真实业务角色却慢了两百倍。开启行级安全之后，很多习以为常的假设都会悄悄失效。"
 pubDate: 2026-12-02
 topic: "数据库"
+related: ["advisory-lock-blocks-concurrent-index", "zero-hot-update-comment", "removing-buckets-made-it-faster"]
 draft: false
 ---
 

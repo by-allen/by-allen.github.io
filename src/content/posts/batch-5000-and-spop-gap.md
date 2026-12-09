@@ -3,6 +3,7 @@ title: "提速六十倍的批处理，和藏在 SPOP 里的缝"
 description: "把逐行发券改成五千人一车攒批之后，耗时压了六十倍；可真正让人夜里睡不踏实的，反倒是速度上去以后露出来的两道裂缝。"
 pubDate: 2026-11-23
 topic: "系统与存储"
+related: ["why-skip-mq-idempotency", "half-empty-sharded-tables", "reservoir-and-drain"]
 draft: false
 ---
 
