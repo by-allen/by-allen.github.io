@@ -45,6 +45,21 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="zh_CN" />
     <meta name="twitter:card" content="summary" />
+    <meta
+      name="google-site-verification"
+      content="uKSFLJnKIQERpAnthJXC44RaZyuwaIJk9K_-wh5Guqg"
+    />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="c7c19856-6868-47d2-95c8-83d0a3eef20c"
+          data-domains="by-allen.github.io"
+        />
+      )
+    }
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('theme');
