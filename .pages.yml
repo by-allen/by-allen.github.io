@@ -33,7 +33,7 @@ content:
         default: 随笔
         required: true
       - name: keywords
-        label: 搜索关键词（可选，仅用于 SEO 标题后缀与结构化数据，不影响正文标题）
+        label: 搜索关键词（可选，仅用于 JSON-LD 结构化数据与文章标签元数据，不影响标题）
         type: string
         list: true
         required: false

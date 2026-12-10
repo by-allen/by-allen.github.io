@@ -88,37 +88,12 @@ export function resolvePostKeywords(post: PostEntry): string[] {
 }
 
 /**
- * Builds the HTML <title> (browser tab & search result title) while keeping the visible <h1>
- * and social share og:title untouched.
+ * Keeps HTML <title> clean and identical to the essay title by default so it never leaks
+ * awkward keyword brackets into browser tabs or Feishu/IM inline smart links.
+ * Authors can still pass frontmatter `seoTitle` when an explicit override is desired.
  */
 export function buildPostDocumentTitle(post: PostEntry): string {
-  if (post.data.seoTitle?.trim()) {
-    return post.data.seoTitle.trim();
-  }
-
-  const baseTitle = post.data.title.trim();
-  if (post.data.topic === '随笔') {
-    return baseTitle;
-  }
-
-  const lowerBase = baseTitle.toLowerCase();
-  const extraTerms: string[] = [];
-  let suffixChars = 0;
-
-  for (const kw of resolvePostKeywords(post)) {
-    if (extraTerms.length >= 2) break;
-    if (lowerBase.includes(kw.toLowerCase())) continue;
-    const addedLen = kw.length + (extraTerms.length > 0 ? 1 : 0);
-    if (suffixChars + addedLen > 28 && extraTerms.length > 0) break;
-    extraTerms.push(kw);
-    suffixChars += addedLen;
-  }
-
-  if (extraTerms.length === 0) {
-    return baseTitle;
-  }
-
-  return `${baseTitle}（${extraTerms.join('、')}）`;
+  return post.data.seoTitle?.trim() || post.data.title.trim();
 }
 
 export function estimateWordCount(body: string | undefined): number {
@@ -173,6 +148,7 @@ export function buildBlogPostingJsonLd(params: {
     inLanguage: 'zh-CN',
     articleSection: post.data.topic,
     keywords: allKeywords,
+    about: keywords.map((name) => ({ '@type': 'Thing', name })),
     wordCount: estimateWordCount(post.body),
     author,
     publisher: author,
