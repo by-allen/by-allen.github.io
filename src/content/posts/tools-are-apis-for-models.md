@@ -1,7 +1,7 @@
 ---
 title: "给模型写工具，和给人写 API 不是一回事"
 description: "把底层接口原样塞进提示词，模型往往越用越笨。好用的工具层其实是在给概率模型写下一轮决策的操作说明书。"
-pubDate: 2026-11-28
+pubDate: 2026-10-24
 topic: "AI 工程"
 related: ["memory-rot-and-dreaming", "subagents-for-isolation-not-meetings", "quiet-failures-of-long-agents"]
 draft: false

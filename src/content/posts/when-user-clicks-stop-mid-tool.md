@@ -1,7 +1,7 @@
 ---
 title: "点下“停止”之后，Agent 会话为什么一直报 400"
 description: "普通聊天框点停止最多留半句话，工具型 Agent 点停止却可能把一条悬空的调用留在历史里，让整段会话从此被接口拒之门外。稳妥的做法不是篡改历史，而是把中断按阶段拆清，把协议自愈留在发往模型前的投影层。"
-pubDate: 2026-12-10
+pubDate: 2026-11-13
 topic: "AI 工程"
 related: ["tools-are-apis-for-models", "agent-is-model-plus-harness", "llm-failover-point-of-no-return"]
 draft: false

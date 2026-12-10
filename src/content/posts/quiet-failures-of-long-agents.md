@@ -1,7 +1,7 @@
 ---
 title: "长任务里，模型最危险的是安静地提前交卷"
 description: "传统程序坏了会抛异常、打红字，长程 Agent 坏了却常常演得像已经干完了。靠提示词央求模型认真一点很少管用，真正兜底的是焊在外部循环里的几道硬护栏。"
-pubDate: 2026-11-19
+pubDate: 2026-10-29
 topic: "AI 工程"
 related: ["tools-are-apis-for-models", "citation-laundering-and-first-token-line", "rules-in-scripts-not-docs"]
 draft: false

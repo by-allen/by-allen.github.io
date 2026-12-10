@@ -1,7 +1,7 @@
 ---
 title: "什么是 Agent：模型和它外面的那副马具"
 description: "大模型本身只是一次文本进、文本出的无状态函数。真正把它变成能连续干活的 Agent 的，是裹在外面那套被称为 Harness 的循环、工具与边界。"
-pubDate: 2026-12-10
+pubDate: 2026-10-19
 topic: "AI 工程"
 related: ["tools-are-apis-for-models", "quiet-failures-of-long-agents", "memory-rot-and-dreaming"]
 draft: false

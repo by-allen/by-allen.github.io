@@ -1,7 +1,7 @@
 ---
 title: "满意率掉下来那天，锅其实不在 AI 身上"
 description: "线上客服 AI 满意率突然掉了一大截，所有人的第一反应要么是改坏了提示词，要么是干脆对未开口用户停推评价卡。逐条读完对话、对上时间戳之后，两个直觉都指错了方向。"
-pubDate: 2026-12-06
+pubDate: 2026-10-11
 topic: "AI 工程"
 related: ["refusal-is-a-signal", "citation-laundering-and-first-token-line", "phantom-switch"]
 draft: false

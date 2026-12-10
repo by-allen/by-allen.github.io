@@ -1,7 +1,7 @@
 ---
 title: "把页面正文读满 4KB 就停手，正好落进了钓鱼页的圈套"
 description: "为了省内存，风控抓页时把净文本读满 4KB 就提前返回；换到攻击者视角才发觉，对方只需在开头铺满正常新闻，就能让藏在文末的钓鱼表单畅通无阻。"
-pubDate: 2026-12-08
+pubDate: 2026-11-25
 topic: "工程实践"
 related: ["refusal-is-a-signal", "banned-link-stayed-alive", "rules-in-scripts-not-docs"]
 draft: false

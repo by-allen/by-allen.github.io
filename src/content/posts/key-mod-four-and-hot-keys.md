@@ -1,7 +1,7 @@
 ---
 title: "LinkID % 4 根本打不散热点，那它为什么还管用"
 description: "按 Key 取模分片常被当成高并发下的万能解法，可遇到单点爆款 Key 时，取模只会把所有流量钉进同一个分片。分清聚拢、打散和单点热点，才知道什么时候该写 key % N。"
-pubDate: 2026-12-10
+pubDate: 2026-11-14
 topic: "系统与存储"
 related: ["reservoir-and-drain", "removing-buckets-made-it-faster", "half-empty-sharded-tables"]
 draft: false

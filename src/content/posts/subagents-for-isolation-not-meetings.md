@@ -1,7 +1,7 @@
 ---
 title: "拆出多个 Agent，往往不是为了开会"
 description: "市面上总爱把 Multi-Agent 包装成多个角色围坐开会；真落到生产里，拆出子代理最站得住脚的理由其实只有一个——把脏上下文隔在门外。"
-pubDate: 2026-12-01
+pubDate: 2026-11-05
 topic: "AI 工程"
 related: ["memory-rot-and-dreaming", "quiet-failures-of-long-agents", "tools-are-apis-for-models"]
 draft: false

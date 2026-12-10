@@ -1,7 +1,7 @@
 ---
 title: "记得越多，为什么反而越糊涂"
 description: "给 Agent 挂上持久化目录后，第一件反直觉的事往往是记得越多效果越差。每一次记笔记都是在信息不完备时对未来下注，学会离线整理和遗忘，比把一切存下来难得多。"
-pubDate: 2026-12-05
+pubDate: 2026-11-11
 topic: "AI 工程"
 related: ["subagents-for-isolation-not-meetings", "tools-are-apis-for-models", "code-outpaces-mind"]
 draft: false

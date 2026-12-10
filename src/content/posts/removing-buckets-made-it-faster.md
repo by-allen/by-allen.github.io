@@ -1,7 +1,7 @@
 ---
 title: "拆掉十六个分桶，写入反而快了 16%"
 description: "碰到热点计数行，肌肉记忆往往是先拆桶打散锁竞争；真拿基准测完才发现，把锁序排齐、持锁压到亚毫秒之后，直接写单行反而更快。"
-pubDate: 2026-11-30
+pubDate: 2026-10-08
 topic: "数据库"
 related: ["reservoir-and-drain", "zero-hot-update-comment", "half-empty-sharded-tables"]
 draft: false

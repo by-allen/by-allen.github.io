@@ -1,7 +1,7 @@
 ---
 title: "首字之前，和熔断之外"
 description: "接多家大模型做流式容错，两件后端老习惯最容易帮倒忙：把重试套在整条流上，以及把所有上游报错都记进熔断器。"
-pubDate: 2026-12-10
+pubDate: 2026-11-02
 topic: "AI 工程"
 related: ["refusal-is-a-signal", "no-response-envelope", "when-user-clicks-stop-mid-tool"]
 draft: false

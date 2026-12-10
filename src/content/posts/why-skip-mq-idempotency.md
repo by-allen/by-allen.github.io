@@ -1,7 +1,7 @@
 ---
 title: "为什么有些地方，我故意不做 MQ 幂等"
 description: "发券和扣款当然该拿幂等死守，可轮到开抢前五分钟的提醒通知时，我故意把现成的防重注解拿掉了。有些保险，保费比可能丢的东西贵得多。"
-pubDate: 2026-11-22
+pubDate: 2026-09-01
 topic: "工程实践"
 related: ["batch-5000-and-spop-gap", "half-empty-sharded-tables", "no-response-envelope"]
 draft: false

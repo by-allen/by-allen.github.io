@@ -1,7 +1,7 @@
 ---
 title: "一次请求，只打一行日志"
 description: "排障时最磨人的往往不是没日志，而是一次请求碎成七八行散落在并发流里——外加同一个错误被沿路重复打上三遍。"
-pubDate: 2026-12-01
+pubDate: 2026-09-17
 topic: "工程实践"
 related: ["ctx-outlives-the-pool", "no-response-envelope", "rules-in-scripts-not-docs"]
 draft: false

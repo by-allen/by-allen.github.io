@@ -1,7 +1,7 @@
 ---
 title: "那条注释保护的优化，其实一次都没生效过"
 description: "代码里一直留着一行保护 HOT Update 的注释，查了一回内核统计才发现命中率是 0%。把 PostgreSQL 堆表的账算清楚之后，才明白当初省下那个索引，其实另有真正站得住脚的理由。"
-pubDate: 2026-12-03
+pubDate: 2026-10-22
 topic: "数据库"
 draft: false
 ---

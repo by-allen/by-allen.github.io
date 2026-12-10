@@ -1,7 +1,7 @@
 ---
 title: "MCP 管接通，Skills 管怎么干"
 description: "MCP 和 Skills 先后火起来，很容易被当成互相替代的两套标准。其实一个管把外部能力安全接进来，一个管把办事章法按需教给模型，本来就站在上下两层。"
-pubDate: 2026-12-10
+pubDate: 2026-11-17
 topic: "AI 工程"
 related: ["agent-is-model-plus-harness", "tools-are-apis-for-models", "memory-rot-and-dreaming"]
 draft: false

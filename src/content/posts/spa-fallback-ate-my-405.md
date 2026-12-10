@@ -1,7 +1,7 @@
 ---
 title: "挂上前端兜底路由之后，API 的 405 全变成了 404"
 description: "Go 1.22+ 的 ServeMux 本来会自动给错方法的 API 合成 405 和 Allow 响应头；直到把单页应用的根路由兜底挂上去，才发现整套 405 语义被悄悄吃掉了。"
-pubDate: 2026-11-21
+pubDate: 2026-09-04
 topic: "工程实践"
 related: ["no-response-envelope", "rules-in-scripts-not-docs", "two-clocks-at-the-same-deadline"]
 draft: false

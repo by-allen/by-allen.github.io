@@ -1,7 +1,7 @@
 ---
 title: "一把连表都没碰的等锁语句，怎么把在线建索引卡死了"
 description: "给并行集成测试加上 PostgreSQL 咨询锁排队，结果一碰上迁移里的 CREATE INDEX CONCURRENTLY 就死锁超时。原因藏在一句连表都没碰的 SELECT 所占着的虚拟事务里。"
-pubDate: 2026-12-07
+pubDate: 2026-12-02
 topic: "数据库"
 related: ["superuser-explain-illusion", "zero-hot-update-comment", "removing-buckets-made-it-faster"]
 draft: false

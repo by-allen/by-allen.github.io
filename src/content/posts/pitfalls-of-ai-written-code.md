@@ -1,7 +1,7 @@
 ---
 title: "AI 写出来的代码，最容易坏在哪几个看不见的地方"
 description: "编不过、乱编接口这类响亮的错其实最好拦。真正在项目里咬人的，往往是排版工整、单测全绿的暗坑——看清模型只顾局部最优的脾气，再用红线、扩展点和减法把它摁住。"
-pubDate: 2026-12-10
+pubDate: 2026-11-22
 topic: "AI 工程"
 related: ["code-outpaces-mind", "how-to-review-ai-code", "rules-in-scripts-not-docs"]
 draft: false

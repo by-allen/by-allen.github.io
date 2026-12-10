@@ -1,7 +1,7 @@
 ---
 title: "拒答本身就是答案"
 description: "请大模型替短链做风控审核，遇到最恶劣的页面时，它反倒触发了自己的安全护栏拒绝回答。"
-pubDate: 2026-12-08
+pubDate: 2026-10-17
 topic: "AI 工程"
 related: ["four-kb-cutoff-missed-the-phish", "ai-took-almost-none-of-the-blame", "citation-laundering-and-first-token-line"]
 draft: false

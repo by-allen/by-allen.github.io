@@ -1,7 +1,7 @@
 ---
 title: "给人读的、给向量算的、给重排看的，不是同一份文本"
 description: "用同一段切块同时应付向量计算、精排打分和最终阅读，往往每一头都在吃亏。拆开知识库索引的细节才发现，这三个环节真正要读的东西并不一样。"
-pubDate: 2026-12-10
+pubDate: 2026-10-03
 topic: "AI 工程"
 related: ["rag-is-now-a-tool", "citation-laundering-and-first-token-line", "tools-are-apis-for-models"]
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: "先让 Agent 自己搜，还是先建一套 RAG"
 description: "给模型接外部资料时，未必一上来就要切块、算向量、建向量库。把检索放进 Agent 循环后，什么时候靠目录和 grep 就够，什么时候还是绕不开一套预建索引？"
-pubDate: 2026-12-10
+pubDate: 2026-12-09
 topic: "AI 工程"
 related: ["agent-is-model-plus-harness", "memory-rot-and-dreaming", "citation-laundering-and-first-token-line"]
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: "无所住，不是不动心"
 description: "从前总把“应无所住”当成看淡和装作不在乎，后来才明白，它拦的不是看见与动心，而是心一碰见念头就拎着行李搬进去不走了。"
-pubDate: 2026-12-10
+pubDate: 2026-09-14
 topic: "随笔"
 related: ["code-outpaces-mind", "memory-rot-and-dreaming"]
 draft: false

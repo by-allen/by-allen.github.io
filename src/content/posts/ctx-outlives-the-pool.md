@@ -1,7 +1,7 @@
 ---
 title: "取消边界，决定了内存边界"
 description: "在缓存包里用 WithoutCancel 剥掉调用方取消信号，原本是一笔干干净净的并发隔离；直到回头想给中间件里的日志对象加上 sync.Pool，才发现两件事之间藏着同一条命脉。"
-pubDate: 2026-11-26
+pubDate: 2026-09-26
 topic: "Go 运行时"
 related: ["two-clocks-at-the-same-deadline", "phantom-switch", "one-request-one-log"]
 draft: false

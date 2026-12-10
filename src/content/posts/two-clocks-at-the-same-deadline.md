@@ -1,7 +1,7 @@
 ---
 title: "同一点钟响的两只闹钟，差出那几微秒"
 description: "给 SMTP 连接的 SetDeadline 和外层的 context.WithDeadline 填进同一个截止时刻，超时归类却还是偶尔漏网。在 Go 运行时里，同一点钟响的两只闹钟，并不是同一拍醒来的。"
-pubDate: 2026-12-03
+pubDate: 2026-11-28
 topic: "Go 运行时"
 related: ["ctx-outlives-the-pool", "phantom-switch", "one-request-one-log"]
 draft: false

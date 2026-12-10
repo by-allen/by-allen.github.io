@@ -1,7 +1,7 @@
 ---
 title: "规矩写在提示词里，不如立在运行时"
 description: "给 Agent 立硬边界，把规矩写进运行时确实比在提示词里反复叮嘱靠谱。但每一道结构护栏都不是白来的，得连着它背后的延迟、语境和前缀缓存账一起算。"
-pubDate: 2026-12-10
+pubDate: 2026-12-05
 topic: "AI 工程"
 related: ["skills-and-mcp-are-different-layers", "memory-rot-and-dreaming", "tools-are-apis-for-models"]
 draft: false

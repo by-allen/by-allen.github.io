@@ -1,7 +1,7 @@
 ---
 title: "审 AI 写的代码，别从第一行顺着往下读"
 description: "AI 三十秒吐出六百行改动，人要是还按老习惯从头逐行通读，翻到第四个文件注意力就已经散了。审 AI 代码的关键不在读得更快，而在把机器和人的活切开，再按改错成本倒着看。"
-pubDate: 2026-12-10
+pubDate: 2026-11-30
 topic: "AI 工程"
 related: ["pitfalls-of-ai-written-code", "code-outpaces-mind", "rules-in-scripts-not-docs"]
 draft: false
