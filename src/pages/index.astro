@@ -3,13 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getIntroParagraphs, SITE } from '../data/site';
 import { getPublishedPosts } from '../lib/posts';
+import { buildWebsiteJsonLd } from '../lib/seo';
 
 const allPosts = await getPublishedPosts();
 const homePosts = allPosts.slice(0, 8);
 const introParagraphs = getIntroParagraphs();
+const siteUrl = Astro.site ?? new URL('https://by-allen.github.io');
+const websiteJsonLd = buildWebsiteJsonLd(siteUrl);
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={websiteJsonLd}>
   <div class="max-w-[680px] mx-auto px-6 space-y-16">
     <!-- Quiet Intro -->
     <section class="font-serif-prose space-y-4">

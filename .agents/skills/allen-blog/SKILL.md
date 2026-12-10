@@ -25,6 +25,7 @@ title: "标题"
 description: "一句话摘要"
 pubDate: YYYY-MM-DD
 topic: "自由填写，如 随笔 / 系统与存储 / AI 工程（页面按文章动态生成分类）"
+keywords: ["核心技术词1", "核心技术词2"] # 可选，建议 2–4 个；仅用于搜索 <title> 补充与 JSON-LD，不改页面可见标题
 related: ["可选-强关联文章slug"] # 可省略；不填时自动按同分类补位
 draft: false
 ---

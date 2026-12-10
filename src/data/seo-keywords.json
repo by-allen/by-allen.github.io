@@ -1,0 +1,213 @@
+{
+  "advisory-lock-blocks-concurrent-index": [
+    "PostgreSQL",
+    "pg_advisory_lock",
+    "CREATE INDEX CONCURRENTLY",
+    "VirtualXID"
+  ],
+  "agent-is-model-plus-harness": [
+    "AI Agent",
+    "Agent Harness",
+    "大模型架构"
+  ],
+  "ai-took-almost-none-of-the-blame": [
+    "客服 AI",
+    "满意率复盘",
+    "数据分析"
+  ],
+  "banned-link-stayed-alive": [
+    "本地缓存",
+    "Redis",
+    "缓存一致性",
+    "短链服务"
+  ],
+  "batch-5000-and-spop-gap": [
+    "Redis SPOP",
+    "批处理优化",
+    "事务隔离"
+  ],
+  "before-and-after-the-code": [
+    "软件工程",
+    "技术思考",
+    "工程复盘"
+  ],
+  "citation-laundering-and-first-token-line": [
+    "RAG 引用",
+    "Citation Laundering",
+    "大模型幻觉",
+    "流式响应"
+  ],
+  "code-outpaces-mind": [
+    "AI 编程",
+    "认知债",
+    "软件工程"
+  ],
+  "ctx-outlives-the-pool": [
+    "Go",
+    "WithoutCancel",
+    "sync.Pool",
+    "singleflight"
+  ],
+  "different-text-for-humans-and-vectors": [
+    "RAG",
+    "文本分块",
+    "Embedding",
+    "Rerank"
+  ],
+  "fewer-replicas-higher-rps": [
+    "性能压测",
+    "高并发",
+    "容器部署",
+    "吞吐优化"
+  ],
+  "four-kb-cutoff-missed-the-phish": [
+    "网页风控",
+    "钓鱼检测",
+    "安全边界"
+  ],
+  "half-empty-sharded-tables": [
+    "分库分表",
+    "Sharding",
+    "路由奇偶绑定",
+    "数据库架构"
+  ],
+  "how-to-review-ai-code": [
+    "AI Code Review",
+    "代码审查",
+    "AI 编程"
+  ],
+  "key-mod-four-and-hot-keys": [
+    "分片路由",
+    "热点 Key",
+    "高并发架构"
+  ],
+  "llm-failover-point-of-no-return": [
+    "LLM 流式容错",
+    "熔断器",
+    "SSE 重试",
+    "AI 工程"
+  ],
+  "memory-rot-and-dreaming": [
+    "Agent 记忆",
+    "上下文管理",
+    "AI Agent"
+  ],
+  "mind-without-abiding": [
+    "随笔",
+    "思考"
+  ],
+  "no-response-envelope": [
+    "REST API 设计",
+    "HTTP 状态码",
+    "响应体封装"
+  ],
+  "one-request-one-log": [
+    "结构化日志",
+    "Wide Events",
+    "Go 错误处理",
+    "可观测性"
+  ],
+  "phantom-switch": [
+    "Go 性能优化",
+    "OpenTelemetry",
+    "sync.Mutex",
+    "pprof"
+  ],
+  "pitfalls-of-ai-written-code": [
+    "AI 编程",
+    "代码质量",
+    "软件架构"
+  ],
+  "quiet-failures-of-long-agents": [
+    "长程 Agent",
+    "Agent 护栏",
+    "AI 工程"
+  ],
+  "rag-is-now-a-tool": [
+    "Agentic RAG",
+    "向量检索",
+    "grep 检索"
+  ],
+  "refusal-is-a-signal": [
+    "大模型风控",
+    "LLM 拒答",
+    "安全审核"
+  ],
+  "removing-buckets-made-it-faster": [
+    "PostgreSQL",
+    "热点行锁",
+    "synchronous_commit",
+    "基准测试"
+  ],
+  "reservoir-and-drain": [
+    "背压与削峰",
+    "消息队列",
+    "高并发写入"
+  ],
+  "rules-in-scripts-not-docs": [
+    "go list",
+    "架构守门脚本",
+    "工程规范",
+    "CI 检查"
+  ],
+  "separate-trigger-from-authority": [
+    "Agent 权限控制",
+    "Tool Calling",
+    "运行时护栏"
+  ],
+  "skills-and-mcp-are-different-layers": [
+    "MCP",
+    "Agent Skills",
+    "AI 工程"
+  ],
+  "spa-fallback-ate-my-405": [
+    "Go ServeMux",
+    "HTTP 405",
+    "SPA 兜底路由"
+  ],
+  "subagents-for-isolation-not-meetings": [
+    "Multi-Agent",
+    "Subagent",
+    "上下文隔离"
+  ],
+  "superuser-explain-illusion": [
+    "PostgreSQL",
+    "RLS 行级安全",
+    "EXPLAIN 执行计划"
+  ],
+  "three-bills-of-clickhouse": [
+    "ClickHouse",
+    "PostgreSQL",
+    "OLAP 选型",
+    "内存开销"
+  ],
+  "tools-are-apis-for-models": [
+    "Tool Calling",
+    "Agent 工具设计",
+    "AI 工程"
+  ],
+  "two-clocks-at-the-same-deadline": [
+    "Go",
+    "SetDeadline",
+    "context.WithDeadline",
+    "超时控制"
+  ],
+  "when-user-clicks-stop-mid-tool": [
+    "Agent 中断",
+    "tool_use",
+    "tool_result",
+    "LLM 400 错误"
+  ],
+  "why-skip-mq-idempotency": [
+    "MQ 幂等性",
+    "消息队列",
+    "Redis SETNX",
+    "架构取舍"
+  ],
+  "zero-hot-update-comment": [
+    "PostgreSQL",
+    "HOT Update",
+    "pg_stat_user_tables",
+    "堆表优化"
+  ]
+}

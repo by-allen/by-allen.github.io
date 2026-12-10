@@ -11,6 +11,12 @@ import {
   type PostEntry,
   type RelatedPostsResult,
 } from '../../lib/posts';
+import {
+  buildBlogPostingJsonLd,
+  buildPostDocumentTitle,
+  resolvePostKeywords,
+  resolvePostOgImage,
+} from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -32,12 +38,37 @@ const { post, related } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2);
 const readingMinutes = estimateReadingMinutes(post.body);
+
+const siteUrl = Astro.site ?? new URL('https://by-allen.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const ogImage = resolvePostOgImage(post);
+const ogImageUrl = new URL(ogImage.path, siteUrl);
+const keywords = resolvePostKeywords(post);
+const documentTitle = buildPostDocumentTitle(post);
+const articleJsonLd = buildBlogPostingJsonLd({
+  post,
+  canonicalUrl,
+  siteUrl,
+  ogImageUrl,
+  keywords,
+});
 ---
 
 <BaseLayout
   title={post.data.title}
+  documentTitle={documentTitle}
   description={post.data.description}
   ogType="article"
+  ogImage={ogImage.path}
+  ogImageAlt={ogImage.alt}
+  ogImageWidth={ogImage.width}
+  ogImageHeight={ogImage.height}
+  ogImageType={ogImage.type}
+  keywords={keywords}
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate ?? post.data.pubDate}
+  section={post.data.topic}
+  jsonLd={articleJsonLd}
   showProgress={true}
 >
   <div class="max-w-[680px] mx-auto px-6 relative">

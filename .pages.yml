@@ -32,6 +32,19 @@ content:
         type: string
         default: 随笔
         required: true
+      - name: keywords
+        label: 搜索关键词（可选，仅用于 SEO 标题后缀与结构化数据，不影响正文标题）
+        type: string
+        list: true
+        required: false
+      - name: seoTitle
+        label: SEO 标题覆写（可选，仅影响搜索结果与浏览器标签页，不改正文标题）
+        type: string
+        required: false
+      - name: ogImage
+        label: 分享封面图覆写（可选，留空自动取正文首图并转 1200×630）
+        type: string
+        required: false
       - name: related
         label: 延伸阅读（可选，填其他文章的文件名 slug）
         type: string
