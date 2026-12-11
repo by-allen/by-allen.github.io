@@ -111,6 +111,7 @@ async function goatCounterGet(site, token, apiPath, params = {}) {
   const res = await fetch(url, {
     headers: {
       Accept: 'application/json',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       'User-Agent': 'allen-blog-viral-alert/1.0',
     },
