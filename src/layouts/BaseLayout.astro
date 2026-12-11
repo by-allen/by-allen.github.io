@@ -55,6 +55,11 @@ const resolvedOgImageAlt = ogImageAlt || socialTitle;
 const serializedJsonLd = jsonLd
   ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
   : null;
+const goatcounterSite = (import.meta.env.PUBLIC_GOATCOUNTER_SITE ?? '')
+  .trim()
+  .replace(/^https?:\/\//i, '')
+  .replace(/\.goatcounter\.com.*$/i, '')
+  .replace(/\/.*$/, '');
 ---
 
 <!doctype html>
@@ -133,6 +138,16 @@ const serializedJsonLd = jsonLd
           src="https://cloud.umami.is/script.js"
           data-website-id="c7c19856-6868-47d2-95c8-83d0a3eef20c"
           data-domains="by-allen.github.io"
+        />
+      )
+    }
+    {
+      import.meta.env.PROD && goatcounterSite && (
+        <script
+          is:inline
+          async
+          data-goatcounter={`https://${goatcounterSite}.goatcounter.com/count`}
+          src="https://gc.zgo.at/count.js"
         />
       )
     }

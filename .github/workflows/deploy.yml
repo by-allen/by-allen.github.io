@@ -34,6 +34,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Type check & build
+        env:
+          PUBLIC_GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
         run: pnpm check && pnpm build
 
       - name: Upload Pages artifact

@@ -1,0 +1,68 @@
+name: Viral Post Email Alert
+
+on:
+  schedule:
+    # Run every 2 hours (at minute 17 to avoid top-of-hour runner congestion)
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      send_test_email:
+        description: '发送一封测试邮件以验证配置（即使当前未达阈值）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viral-alert
+  cancel-in-progress: false
+
+jobs:
+  check-viral-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore alert milestone cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/viral-alert-state.json
+          key: viral-alert-state-${{ github.run_id }}
+          restore-keys: |
+            viral-alert-state-
+
+      - name: Check GoatCounter stats and notify via email
+        env:
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE || secrets.GOATCOUNTER_SITE }}
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.qq.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO_EMAIL: ${{ vars.ALERT_TO_EMAIL || secrets.ALERT_TO_EMAIL }}
+          VIRAL_TIERS: ${{ vars.VIRAL_TIERS || '30,100,300,1000,3000' }}
+          SEND_TEST_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test_email && 'true' || 'false' }}
+        run: node scripts/check-viral-posts.mjs
+
+      - name: Save alert milestone cache
+        if: always() && hashFiles('.cache/viral-alert-state.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/viral-alert-state.json
+          key: viral-alert-state-${{ github.run_id }}

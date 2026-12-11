@@ -1,6 +1,7 @@
 # Build outputs
 dist/
 .astro/
+.cache/
 
 # Dependencies
 node_modules/
