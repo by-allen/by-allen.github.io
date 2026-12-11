@@ -2,11 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getIntroParagraphs, SITE } from '../data/site';
-import { getPublishedPosts } from '../lib/posts';
+import { getHomePosts, getPublishedPosts } from '../lib/posts';
 import { buildWebsiteJsonLd } from '../lib/seo';
 
 const allPosts = await getPublishedPosts();
-const homePosts = allPosts.slice(0, 8);
+const { featured: featuredPosts, recent: recentPosts } = getHomePosts(
+  allPosts,
+  SITE.featuredPosts,
+);
+const hasFeatured = featuredPosts.length > 0;
 const introParagraphs = getIntroParagraphs();
 const siteUrl = Astro.site ?? new URL('https://by-allen.github.io');
 const websiteJsonLd = buildWebsiteJsonLd(siteUrl);
@@ -24,18 +28,52 @@ const websiteJsonLd = buildWebsiteJsonLd(siteUrl);
     </section>
 
     <!-- Single-Line Book-TOC Writing Index -->
-    <section class="space-y-4">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-xs font-medium text-[var(--muted)] m-0">小记录</h2>
-        <a
-          href="/posts"
-          class="text-xs text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
-        >
-          全部 ({allPosts.length})
-        </a>
+    {hasFeatured ? (
+      <div class="space-y-12">
+        <section class="space-y-4">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-xs font-medium text-[var(--muted)] m-0">精选</h2>
+            {recentPosts.length === 0 && (
+              <a
+                href="/posts"
+                class="text-xs text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+              >
+                全部 ({allPosts.length})
+              </a>
+            )}
+          </div>
+          <PostList posts={featuredPosts} dateFormat="year-month" />
+        </section>
+
+        {recentPosts.length > 0 && (
+          <section class="space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h2 class="text-xs font-medium text-[var(--muted)] m-0">最近</h2>
+              <a
+                href="/posts"
+                class="text-xs text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+              >
+                全部 ({allPosts.length})
+              </a>
+            </div>
+            <PostList posts={recentPosts} dateFormat="year-month" />
+          </section>
+        )}
       </div>
-      <PostList posts={homePosts} dateFormat="year-month" />
-    </section>
+    ) : (
+      <section class="space-y-4">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-xs font-medium text-[var(--muted)] m-0">小记录</h2>
+          <a
+            href="/posts"
+            class="text-xs text-[var(--muted)] hover:text-[var(--ink)] no-underline transition-colors"
+          >
+            全部 ({allPosts.length})
+          </a>
+        </div>
+        <PostList posts={recentPosts} dateFormat="year-month" />
+      </section>
+    )}
 
     <!-- Borderless Typographic Works -->
     {SITE.works.length > 0 && (

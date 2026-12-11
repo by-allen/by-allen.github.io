@@ -13,6 +13,7 @@ export interface SiteConfig {
   intro: string;
   githubUrl: string;
   email: string;
+  featuredPosts?: string[] | null;
   works: SelectedWork[];
 }
 

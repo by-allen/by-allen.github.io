@@ -103,6 +103,11 @@ content:
       - name: email
         label: 联系邮箱
         type: string
+      - name: featuredPosts
+        label: 首页精选文章（按顺序填文章文件名 slug，留空则仅按时间展示）
+        type: string
+        list: true
+        required: false
       - name: works
         label: 代表作
         type: object

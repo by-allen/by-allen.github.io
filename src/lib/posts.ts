@@ -6,6 +6,17 @@ export function postSlug(entry: PostEntry): string {
   return entry.id.replace(/\/index$/, '');
 }
 
+function normalizePostSlug(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^https?:\/\/[^/]+/, '')
+    .replace(/^\/?src\/content\/posts\//, '')
+    .replace(/^\/?posts\//, '')
+    .replace(/\.md$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\/$/, '');
+}
+
 export async function getPublishedPosts(): Promise<PostEntry[]> {
   const all = await getCollection('posts', ({ data }) =>
     import.meta.env.PROD ? !data.draft : true,
@@ -15,6 +26,46 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
       b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
       postSlug(a).localeCompare(postSlug(b)),
   );
+}
+
+export interface HomePostsResult {
+  featured: PostEntry[];
+  recent: PostEntry[];
+}
+
+export function getHomePosts(
+  allPosts: PostEntry[],
+  featuredSlugs?: readonly string[] | null,
+  options: { recentLimit?: number; fallbackLimit?: number } = {},
+): HomePostsResult {
+  const recentLimit = options.recentLimit ?? 5;
+  const fallbackLimit = options.fallbackLimit ?? 8;
+  const bySlug = new Map(allPosts.map((p) => [postSlug(p), p]));
+  const featured: PostEntry[] = [];
+  const seen = new Set<string>();
+
+  for (const raw of featuredSlugs ?? []) {
+    if (typeof raw !== 'string') continue;
+    const slug = normalizePostSlug(raw);
+    if (!slug || seen.has(slug)) continue;
+    const match = bySlug.get(slug);
+    if (!match) continue;
+    featured.push(match);
+    seen.add(slug);
+  }
+
+  if (featured.length === 0) {
+    return {
+      featured: [],
+      recent: allPosts.slice(0, fallbackLimit),
+    };
+  }
+
+  const recent = allPosts
+    .filter((p) => !seen.has(postSlug(p)))
+    .slice(0, recentLimit);
+
+  return { featured, recent };
 }
 
 export interface RelatedPostsResult {
@@ -38,12 +89,7 @@ export function getRelatedPosts(
 
   // 1. Author-curated links first (silently skip drafts or removed slugs)
   for (const raw of current.data.related ?? []) {
-    const slug = raw
-      .replace(/^\/?src\/content\/posts\//, '')
-      .replace(/^\/?posts\//, '')
-      .replace(/\.md$/, '')
-      .replace(/\/index$/, '')
-      .replace(/\/$/, '');
+    const slug = normalizePostSlug(raw);
     if (!slug || seen.has(slug)) continue;
     const match = bySlug.get(slug);
     if (!match) continue;
