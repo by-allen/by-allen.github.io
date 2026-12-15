@@ -16,7 +16,7 @@ const siteUrl = Astro.site ?? new URL('https://by-allen.github.io');
 const websiteJsonLd = buildWebsiteJsonLd(siteUrl);
 ---
 
-<BaseLayout jsonLd={websiteJsonLd}>
+<BaseLayout jsonLd={websiteJsonLd} markdownUrl="/llms.txt">
   <div class="max-w-[680px] mx-auto px-6 space-y-16">
     <!-- Quiet Intro -->
     <section class="font-serif-prose space-y-4">

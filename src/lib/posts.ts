@@ -6,7 +6,7 @@ export function postSlug(entry: PostEntry): string {
   return entry.id.replace(/\/index$/, '');
 }
 
-function normalizePostSlug(raw: string): string {
+export function normalizePostSlug(raw: string): string {
   return raw
     .trim()
     .replace(/^https?:\/\/[^/]+/, '')

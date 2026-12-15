@@ -69,6 +69,7 @@ const articleJsonLd = buildBlogPostingJsonLd({
   modifiedTime={post.data.updatedDate ?? post.data.pubDate}
   section={post.data.topic}
   jsonLd={articleJsonLd}
+  markdownUrl={`/posts/${postSlug(post)}.md`}
   showProgress={true}
 >
   <div class="max-w-[680px] mx-auto px-6 relative">

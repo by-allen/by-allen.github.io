@@ -25,6 +25,7 @@ interface Props {
   modifiedTime?: Date;
   section?: string;
   jsonLd?: Record<string, unknown>;
+  markdownUrl?: string;
   showProgress?: boolean;
 }
 
@@ -43,6 +44,7 @@ const {
   modifiedTime,
   section,
   jsonLd,
+  markdownUrl,
   showProgress = false,
 } = Astro.props;
 
@@ -81,6 +83,16 @@ const goatcounterSite = (import.meta.env.PUBLIC_GOATCOUNTER_SITE ?? '')
       title={SITE.title}
       href={new URL('/rss.xml', Astro.site)}
     />
+    {
+      markdownUrl && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title={`${socialTitle} (Markdown)`}
+          href={new URL(markdownUrl, Astro.site)}
+        />
+      )
+    }
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={socialTitle} />
