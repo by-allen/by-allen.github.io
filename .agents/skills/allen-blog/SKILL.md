@@ -39,11 +39,13 @@ draft: false
 
 ## 参考文档（按需读取）
 
-起草正文、修订旧文或判断是否配图前，先读取同目录下的 `references/style-and-visuals.md`，掌握文风规范（史铁生式平视留白、脱敏、SEO 隐形元数据）、改旧文约定以及 Excalidraw 白板配图与 OG 图规则。首次写作可顺手参考 `$BLOG_DIR/src/content/posts/reservoir-and-drain.md` 校准语感。
+- `references/style-and-visuals.md`：起草、修订或决定配图前读取（文风、SEO 隐形元数据、改旧文约定、Excalidraw 白板配图与 OG 图规则）。首次写作可顺手参考 `$BLOG_DIR/src/content/posts/reservoir-and-drain.md` 校准语感。
+- `references/review-checklist.md`：新写或大幅修订完初稿后，交给独立终审子代理使用。
 
 ## 执行流程
 
 1. **定位博客仓**：运行同目录下的 `scripts/resolve-blog-dir.sh` 获取 `BLOG_DIR`（优先 `ALLEN_BLOG_DIR`，其次由本 Skill 真实路径反推 Git 根目录，支持跨项目软链）。若脚本返回非 0（本机未克隆博客仓），跳过写仓步骤，直接输出完整 Frontmatter、正文与生成的图片供用户贴进 Pages CMS。
 2. **检查仓库状态**：执行 `git -C "$BLOG_DIR" status -s` 确认无冲突改动；若为改旧文，先读取原文件，保留原 `slug` 与 `pubDate`。
 3. **成文与按需配图**：严格脱敏（剥离公司/私有业务名、人名、域名与真实数据）；按 `references/style-and-visuals.md` 完成正文，需要配图时生成白板手绘风图片，**肉眼核验汉字无错笔**后用 `sharp` 压成 `.webp`。
-4. **验证与交付**：写入文件后执行 `pnpm --dir "$BLOG_DIR" check && pnpm --dir "$BLOG_DIR" build` 验证通过；**不要主动执行 `git push`**，将文章路径与概览交给用户确认（用户也可随时去 `app.pagescms.org` 网页微调）。
+4. **独立终审（条件触发）**：新写文章或大幅修订后，拉起一个干净上下文的只读子代理，**仅传入成稿全文与 `references/style-and-visuals.md`、`references/review-checklist.md`（严禁传入原业务项目的对话上下文）**，做脱敏盲审与陌生读者视角复核；根据返回的必改项/建议项修订（改错别字或微调个别句子时跳过；若当前运行环境不支持子代理，则退回主 Agent 逐条对照清单自查）。
+5. **验证与交付**：写入文件后执行 `pnpm --dir "$BLOG_DIR" check && pnpm --dir "$BLOG_DIR" build` 验证通过；**不要主动执行 `git push`**，将文章路径与概览交给用户确认（用户也可随时去 `app.pagescms.org` 网页微调）。
