@@ -39,7 +39,7 @@ draft: false
 
 ## 参考文档（按需读取）
 
-- `references/style-and-visuals.md`：起草、修订或决定配图前读取（文风、SEO 隐形元数据、改旧文约定、Excalidraw 白板配图与 OG 图规则）。首次写作可顺手参考 `$BLOG_DIR/src/content/posts/reservoir-and-drain.md` 校准语感。
+- `references/style-and-visuals.md`：起草、修订或决定配图前必读（原声保留与去模具化文风、SEO 隐形元数据、改旧文约定、Excalidraw 白板配图与 OG 图规则）。
 - `references/review-checklist.md`：新写或大幅修订完初稿后，交给独立终审子代理使用。
 
 ## 执行流程

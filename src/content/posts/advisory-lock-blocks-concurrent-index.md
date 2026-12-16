@@ -64,7 +64,7 @@ func holdTestDBLock(ctx context.Context, tryLock func(context.Context) (bool, er
 
 *拿不到锁立刻返回退回 idle，在线建索引不再受阻，放锁后下一拍即可接手*
 
-如此一来，包 A 在库里跑 `CREATE INDEX CONCURRENTLY` 或 `DROP INDEX CONCURRENTLY` 时，扫一眼同库里并没有挂着不放的旧事务，便不再被拦住；等包 A 测完解锁，包 B 下一次 25 毫秒轮询一到，随即拿锁进场。为了防止日后谁又顺手改回阻塞写法，也补了一条集成测试：特意起一个等待者连上去轮询，同时在持锁方设置短 `lock_timeout` 现场跑一遍 `CREATE` 和 `DROP INDEX CONCURRENTLY`，确认它不会再被卡住。
+如此一来，包 A 在库里跑 `CREATE INDEX CONCURRENTLY` 或 `DROP INDEX CONCURRENTLY` 时，扫一眼同库里并没有挂着不放的旧事务，便不再被拦住；等包 A 测完解锁，包 B 下一次 25 毫秒轮询一到，随即拿锁进场。为了防止日后谁又随手改回阻塞写法，也补了一条集成测试：特意起一个等待者连上去轮询，同时在持锁方设置短 `lock_timeout` 现场跑一遍 `CREATE` 和 `DROP INDEX CONCURRENTLY`，确认它不会再被卡住。
 
 ## 看着“什么也没做”，未必真无害
 

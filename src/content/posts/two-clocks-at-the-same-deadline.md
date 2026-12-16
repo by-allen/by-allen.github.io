@@ -35,7 +35,7 @@ Go 的 `net/smtp` 诞生得早，方法签名里没有 `context.Context`。后�
 
 而另一边，`context.WithDeadline` 靠 `time.AfterFunc` 触发取消——到点之后还要新起一条 goroutine，再经过调度排队、拿锁，才把 `ctx.err` 置成 `context.DeadlineExceeded`；多核下两个定时器甚至未必落在同一个处理器上。两只闹钟同时响，读协程却比 `ctx.Err()` 落笔快了那么几微秒。就在这几微秒的夹缝里，业务代码抢先问了一句 `ctx.Err()`，拿到的便是一个干干净净的 `nil`。
 
-知道差在哪里，补丁就只有五六行：如果 `ctx.Err()` 还没来得及置位，但底层报错本身是 `os.ErrDeadlineExceeded`，顺手比一眼当前时间和 `ctx.Deadline()`——只要截止时刻确实已经到了，就直接按 `context.DeadlineExceeded` 归类：
+知道差在哪里，补丁就只有五六行：如果 `ctx.Err()` 还没来得及置位，但底层报错本身是 `os.ErrDeadlineExceeded`，再比一眼当前时间和 `ctx.Deadline()`——只要截止时刻确实已经到了，就直接按 `context.DeadlineExceeded` 归类：
 
 ```go
 if ctxErr := ctx.Err(); ctxErr != nil {

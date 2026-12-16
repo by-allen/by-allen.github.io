@@ -15,7 +15,7 @@ draft: false
 
 为了防着哪天漏写一句 `WHERE tenant_id = ?` 串了别家数据，核心业务表都挂上了 RLS 策略。业务连接池用受限角色连库，每个事务进来先设好当前租户的 `app.tenant_id`，由数据库在最底层再兜一遍。
 
-后来给后台补模糊搜索和审计日志 JSONB 检索。按习惯先往测试库灌了十万行合成数据，给短链的 `(code || ' ' || url || ' ' || title)` 建了 `pg_trgm` GIN 索引，给审计 `metadata` 建了 `jsonb_path_ops` GIN 索引。顺手在终端跑了把 `EXPLAIN ANALYZE`：模糊搜 URL 只要 0.4 毫秒，查 JSONB 键不到 0.2 毫秒，漂漂亮亮走着索引，心里踏实得很。
+后来给后台补模糊搜索和审计日志 JSONB 检索。按习惯先往测试库灌了十万行合成数据，给短链的 `(code || ' ' || url || ' ' || title)` 建了 `pg_trgm` GIN 索引，给审计 `metadata` 建了 `jsonb_path_ops` GIN 索引。接着在终端跑了把 `EXPLAIN ANALYZE`：模糊搜 URL 只要 0.4 毫秒，查 JSONB 键不到 0.2 毫秒，漂漂亮亮走着索引，心里踏实得很。
 
 临收工前多留了个心眼，在会话里切进业务真实角色 `SET LOCAL ROLE`，绑上租户 ID，把同一句 SQL 又跑了一遍。
 
@@ -52,7 +52,7 @@ END IF;
 
 写批量落库时，手几乎是条件反射去拿 `pgx.CopyFrom`。结果切到真实业务角色一跑测试，PostgreSQL 当场甩回来一个错误：`COPY FROM not supported with row-level security`。只要会话不是表 owner 且目标表开了 RLS，原生 `COPY` 协议压根不给直写。
 
-常见的绕法是先建一张事务内临时表，`COPY` 进去再 `INSERT ... SELECT`。可我顺手拿一千行数据把几种写法拉到一起跑了一遍，结果倒有点意外：逐行写入要将近两百毫秒，先倒进临时表再写大约三十多毫秒，而直接一条单往返的 `INSERT ... SELECT FROM unnest(...)` 数组批量写，在完整的 RLS 约束下不到三十毫秒就跑完了——离绕开 RLS 的表 owner 直写 `COPY` 几乎没差，还省掉了高频建删临时表给系统目录 `pg_class` 带来的膨胀和锁竞争。
+常见的绕法是先建一张事务内临时表，`COPY` 进去再 `INSERT ... SELECT`。可我拿一千行数据把几种写法拉到一起跑了一遍，结果倒有点意外：逐行写入要将近两百毫秒，先倒进临时表再写大约三十多毫秒，而直接一条单往返的 `INSERT ... SELECT FROM unnest(...)` 数组批量写，在完整的 RLS 约束下不到三十毫秒就跑完了——离绕开 RLS 的表 owner 直写 `COPY` 几乎没差，还省掉了高频建删临时表给系统目录 `pg_class` 带来的膨胀和锁竞争。
 
 有时候被数据库挡在门外，反倒能逼出一个更轻巧的法子。
 

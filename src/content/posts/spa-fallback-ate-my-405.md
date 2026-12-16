@@ -7,7 +7,7 @@ related: ["no-response-envelope", "rules-in-scripts-not-docs", "two-clocks-at-th
 draft: false
 ---
 
-用 Go 写后端的时候，我很喜欢标准库 `net/http` 从 1.22 开始补齐的方法路由。不用引第三方框架，直接写一句 `mux.Handle("POST /api/v1/auth/logout", handler)`，干净利落。更省心的是，如果调用方错用了 `GET` 或 `DELETE` 来调这个接口，`ServeMux` 会自己算清楚同路径下还注册了哪些方法，自动回一个 `405 Method Not Allowed`，还顺手把 `Allow: POST` 填进响应头。
+用 Go 写后端的时候，我很喜欢标准库 `net/http` 从 1.22 开始补齐的方法路由。不用引第三方框架，直接写一句 `mux.Handle("POST /api/v1/auth/logout", handler)`，干净利落。更省心的是，如果调用方错用了 `GET` 或 `DELETE` 来调这个接口，`ServeMux` 会自己算清楚同路径下还注册了哪些方法，自动回一个 `405 Method Not Allowed`，还会把 `Allow: POST` 一并填进响应头。
 
 整套控制面 API 写完跑单元测试，状态码和响应头都对得上，没出过岔子。
 
@@ -19,7 +19,7 @@ draft: false
 
 标准库之所以能在你没写任何代码的情况下自动合成 `405`，前提是当前请求彻底没命中任何一条路由，同时路由表里又存在路径匹配、仅方法不同的模式。
 
-可当你挂上 `mux.Handle("/", s.web)` 之后，情况变了。这条根路由为了接住所有前端页面路径，没有限定 HTTP 方法，它对所有方法和所有路径都是兜底匹配的。于是当一条 `GET /api/v1/auth/logout` 进来时，它虽然没命中精确的 `POST /api/v1/auth/logout`，却并没有落空——`ServeMux` 很老实地顺手把它交给了优先级更低、但确实匹配成功的 `"/"`。
+可当你挂上 `mux.Handle("/", s.web)` 之后，情况变了。这条根路由为了接住所有前端页面路径，没有限定 HTTP 方法，它对所有方法和所有路径都是兜底匹配的。于是当一条 `GET /api/v1/auth/logout` 进来时，它虽然没命中精确的 `POST /api/v1/auth/logout`，却并没有落空——`ServeMux` 很老实地把它交给了优先级更低、但确实匹配成功的 `"/"`。
 
 而我们前端静态处理器为了防止把未知 API 误返回成 `index.html`，特意在开头拦了一道判断：凡是 `/api/*` 路径一概回 JSON 格式的 `404 Not Found`。两头各自做着看起来都说得通的事，合在一起却悄悄把整个 `/api/*` 命名空间的 `405` 和 `Allow` 头全吃掉了。
 
